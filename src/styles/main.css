@@ -1,0 +1,200 @@
+/* Reset and Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Roboto', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #fffaf0;
+  color: #444;
+  line-height: 1.6;
+}
+
+/* Navbar */
+nav {
+  background-color: #ff5722;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+nav h1 {
+  font-weight: 900;
+  font-size: 2rem;
+  color: white;
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+nav ul li a {
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: background 0.3s;
+}
+nav ul li a:hover,
+nav ul li a.active {
+  background-color: #d84315;
+}
+
+/* Container for content */
+.container {
+  max-width: 1200px;
+  margin: 3rem auto;
+  padding: 0 20px;
+}
+
+/* Filter Buttons - categories */
+.filter-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+.filter-btn {
+  background: #f3f3f3;
+  border: 2px solid #ff5722;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-weight: 700;
+  color: #ff5722;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s, color 0.3s;
+}
+.filter-btn.active,
+.filter-btn:hover {
+  background: #ff5722;
+  color: white;
+}
+
+/* Grid for food item cards */
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(240px,1fr));
+  gap: 28px;
+}
+
+/* Food Card Styles */
+.food-card {
+  background-color: white;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+}
+.food-card:hover {
+  transform: translateY(-8px);
+}
+.food-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+.food-info {
+  padding: 20px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.food-name {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #333;
+  margin-bottom: 12px;
+  text-align: center;
+}
+.food-price {
+  font-weight: 700;
+  color: #ff5722;
+  font-size: 1.1rem;
+  margin-bottom: 18px;
+  text-align: center;
+}
+.btn-add {
+  background-color: #ff5722;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 0;
+  color: white;
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+.btn-add:hover {
+  background-color: #e64a19;
+}
+
+/* Cart Styling */
+.cart-container {
+  max-width: 720px;
+  margin: 3rem auto;
+  background: white;
+  border-radius: 18px;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+.cart-container h2 {
+  font-size: 2.25rem;
+  font-weight: 900;
+  color: #333;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.cart-list {
+  list-style: none;
+  padding: 0;
+}
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 10px;
+  border-bottom: 1px solid #eee;
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+.remove-btn {
+  background-color: #d32f2f;
+  border: none;
+  color: white;
+  padding: 6px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: background-color 0.3s;
+}
+.remove-btn:hover {
+  background-color: #a5271a;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  nav ul {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .food-grid {
+    grid-template-columns: repeat(auto-fill,minmax(200px,1fr));
+    gap: 20px;
+  }
+  .container {
+    margin: 1rem auto;
+    padding: 0 12px;
+  }
+}
